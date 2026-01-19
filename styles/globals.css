@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --phosphor: #00ff41;
+  --phosphor-dim: #004d14;
+  --phosphor-glow: rgba(0, 255, 65, 0.3);
+  --phosphor-dark: #001a08;
+  --crt-black: #0a0a0a;
+  --crt-dark: #0f0f0f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--crt-black);
+  color: var(--phosphor);
+  font-family: 'VT323', monospace;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+}
+
+/* Disable text selection for game elements */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* CRT Screen Effect Container */
+.crt-screen {
+  position: relative;
+  background: var(--crt-black);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 60px rgba(0, 0, 0, 0.8),
+    inset 0 0 3px var(--phosphor-glow),
+    0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.crt-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1px,
+    rgba(0, 0, 0, 0.3) 1px,
+    rgba(0, 0, 0, 0.3) 2px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.crt-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 80%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* Text glow effect */
+.glow {
+  text-shadow:
+    0 0 2px currentColor,
+    0 0 4px currentColor,
+    0 0 8px currentColor;
+}
+
+.glow-strong {
+  text-shadow:
+    0 0 2px currentColor,
+    0 0 5px currentColor,
+    0 0 10px currentColor,
+    0 0 20px currentColor;
+}
+
+/* Pixel-perfect borders */
+.pixel-border {
+  border: 2px solid var(--phosphor);
+  box-shadow:
+    inset 0 0 0 1px var(--phosphor-dim),
+    0 0 5px var(--phosphor-glow);
+}
+
+.pixel-border-dim {
+  border: 2px solid var(--phosphor-dim);
+}
+
+/* Button styles */
+.pixel-button {
+  background: transparent;
+  border: 2px solid var(--phosphor);
+  color: var(--phosphor);
+  padding: 8px 16px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+}
+
+.pixel-button:hover {
+  background: var(--phosphor);
+  color: var(--crt-black);
+  box-shadow: 0 0 10px var(--phosphor-glow);
+}
+
+.pixel-button:active {
+  transform: scale(0.98);
+}
+
+.pixel-button:disabled {
+  border-color: var(--phosphor-dim);
+  color: var(--phosphor-dim);
+  cursor: not-allowed;
+}
+
+.pixel-button:disabled:hover {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Seven-segment display style */
+.seven-segment {
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  letter-spacing: 2px;
+  background: var(--phosphor-dark);
+  padding: 4px 8px;
+  border: 1px solid var(--phosphor-dim);
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 12px;
+  background: var(--phosphor-dark);
+  border: 1px solid var(--phosphor-dim);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--phosphor);
+  transition: width 0.3s ease;
+}
+
+.progress-bar-fill.critical {
+  background: #ff4141;
+  animation: blink 0.5s step-end infinite;
+}
+
+.progress-bar-fill.warning {
+  background: #ffb000;
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  96% { opacity: 0.9; }
+  97% { opacity: 1; }
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-flicker {
+  animation: flicker 4s linear infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--crt-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--phosphor-dim);
+  border: 1px solid var(--phosphor);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--phosphor);
+}
+
+/* Panel styling */
+.panel {
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--phosphor-dim);
+  padding: 8px;
+}
+
+.panel-header {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--phosphor);
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--phosphor-dim);
+  margin-bottom: 8px;
+}
+
+/* Canvas container */
+.canvas-container {
+  position: relative;
+  background: var(--crt-black);
+  border: 2px solid var(--phosphor-dim);
+  overflow: hidden;
+}
+
+.canvas-container canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Terminal text */
+.terminal-text {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.terminal-text .cursor {
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  background: var(--phosphor);
+  animation: blink 1s step-end infinite;
+  vertical-align: bottom;
+}

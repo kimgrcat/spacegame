@@ -1,0 +1,337 @@
+/* Cockpit Layout */
+.cockpit {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  height: 100vh;
+  padding: 16px;
+  background: #0a0a0a;
+}
+
+.mainView {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidePanel {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Viewport */
+.viewport {
+  flex: 1;
+  position: relative;
+  min-height: 300px;
+}
+
+.viewportCanvas {
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.viewportOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.locationInfo {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Status Panel */
+.statusPanel {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.statusItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statusLabel {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--phosphor-dim);
+  text-transform: uppercase;
+}
+
+.statusValue {
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  text-shadow: 0 0 5px currentColor;
+}
+
+/* Dial Gauge */
+.dial {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.dialBackground {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--phosphor-dim);
+  border-radius: 50%;
+  background: radial-gradient(circle, #0a0a0a 0%, #000 100%);
+}
+
+.dialNeedle {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 2px;
+  height: 35px;
+  background: var(--phosphor);
+  transform-origin: bottom center;
+  box-shadow: 0 0 5px var(--phosphor-glow);
+}
+
+.dialCenter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--phosphor);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.dialLabel {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  white-space: nowrap;
+}
+
+/* Star Map */
+.starMap {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.starMapCanvas {
+  width: 100%;
+  height: 100%;
+}
+
+.starMapLegend {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+}
+
+/* Trading Terminal */
+.tradingTerminal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.commodityList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.commodityRow {
+  display: grid;
+  grid-template-columns: 1fr 80px 60px 60px;
+  gap: 8px;
+  align-items: center;
+  padding: 4px;
+  border-bottom: 1px solid var(--phosphor-dim);
+}
+
+.commodityRow:hover {
+  background: rgba(0, 255, 65, 0.1);
+}
+
+.commodityName {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+}
+
+.commodityPrice {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  text-align: right;
+}
+
+.commodityAmount {
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  text-align: center;
+  color: var(--phosphor-dim);
+}
+
+/* Component Panel */
+.componentPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.componentRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.componentName {
+  flex: 1;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+}
+
+.componentBar {
+  width: 100px;
+  height: 12px;
+}
+
+/* Navigation Controls */
+.navControls {
+  display: flex;
+  gap: 8px;
+}
+
+.navButton {
+  flex: 1;
+}
+
+/* Modal Overlay */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: #0a0a0a;
+  border: 2px solid var(--phosphor);
+  padding: 24px;
+  max-width: 400px;
+  width: 90%;
+}
+
+.modalTitle {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* Credits Display */
+.creditsDisplay {
+  font-family: 'VT323', monospace;
+  font-size: 28px;
+  text-shadow: 0 0 10px var(--phosphor-glow);
+}
+
+.creditsLabel {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--phosphor-dim);
+}
+
+/* Travel Animation */
+.travelOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.travelDestination {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.travelProgress {
+  width: 200px;
+}
+
+.travelEta {
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  margin-top: 8px;
+}
+
+/* Tab Navigation */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--phosphor-dim);
+  margin-bottom: 8px;
+}
+
+.tab {
+  padding: 8px 16px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  background: transparent;
+  border: none;
+  color: var(--phosphor-dim);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tab:hover {
+  color: var(--phosphor);
+}
+
+.tabActive {
+  color: var(--phosphor);
+  border-bottom-color: var(--phosphor);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cockpit {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .sidePanel {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
